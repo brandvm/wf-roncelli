@@ -42,6 +42,15 @@ collected from client repos into those files.
 
 <!-- Add new entries here, newest first. -->
 
+### 2026-11-23 · Installing the loader on a live site: where 2a/2b go, the theme-color, a combined Embed
+- Area: loader
+- Scope: template-candidate
+- Symptom: three things the loader instructions didn't fit on this site. (1) The global component that sits on every page, `G | Embed Code`, *is* an HTML Embed at its root, so Embeds 2a/2b can't go inside or next to it. (2) Piece 1 starts with the template's `<meta name="theme-color" content="#000000">`, and the site already had its own (#030307) further down the head code. (3) ROLLBACK.md listed the Project template's tabs style and drag-scroll script as two Embeds; it is one Embed holding both.
+- Cause: (1) the site was built before the template's convention; (2) the template ships a placeholder colour; (3) the inventory was read from published HTML, where the two blocks look separate.
+- Fix: (1) 2a and 2b appended at the end of `G | Footer` (on every published page, the 404 included); its root Section is a plain block, so the two empty Embed divs add no height. Checked: 63/64 shots identical to live. (2) `loader.html`'s meta set to the site's colour and the site's duplicate removed, so installed = repo. (3) Kept the `<style>`, removed only the `<script>`. Before writing, read each Embed's `code` setting through the MCP, not the published HTML.
+- Status: fixed (staging 2026-11-23)
+- Found by: claude
+
 ### 2026-11-23 · The Finsweet recipe's pnpm overrides block the v1 attribute packages
 - Area: js
 - Scope: template-candidate
