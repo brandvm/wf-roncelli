@@ -17,6 +17,7 @@ import { initAccordion } from './modules/accordion';
 import { initContactTabHash } from './modules/contact-tab-hash';
 import { initShareEmail } from './modules/share-email';
 import { initTabsDragScroll } from './modules/tabs-drag-scroll';
+import { initEventGallery } from './modules/event-gallery';
 import { initFinsweetV1 } from './modules/finsweet-v1';
 import { initFinsweet } from './modules/finsweet';
 import { initFinsweetEager } from './modules/finsweet-eager';
@@ -48,6 +49,8 @@ function boot() {
   run('contact-tab-hash', initContactTabHash);
   run('share-email', initShareEmail);
   run('tabs-drag-scroll', initTabsDragScroll);
+  // New after the parity release.
+  run('event-gallery', initEventGallery);
   run('finsweet-v1', initFinsweetV1);
   // Finsweet v2 last (it starts a microtask later), then start the used
   // attributes at once, as the CDN loader did.
