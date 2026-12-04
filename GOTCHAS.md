@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-04 · A second Swiper with `modules: [Navigation]` moved two slides per click
+- Area: js
+- Scope: template-candidate
+- Symptom: the new event gallery (Lions Tailgate, Community & Foundation) jumped 01 → 03 on one arrow click; prev from the first photo landed on 07 of 08.
+- Cause: `smart-swiper.ts` calls `Swiper.use([Navigation, …])` globally. Passing `modules: [Navigation]` to another `new Swiper()` installs the module twice, so each arrow gets two click handlers.
+- Fix: `event-gallery.ts` passes `navigation: false` and wires its arrows itself (click + Enter/Space → `slidePrev`/`slideNext`). Checked in headless Chromium against the Webflow markup: one step per click, thumbnails, keyboard and rewind correct. In a bundle where any module calls `Swiper.use`, don't pass the same module again.
+- Status: fixed (uncommitted, 2026-12-04)
+- Found by: claude
+
 ### 2026-11-06 · Template tests fail in a freshly set-up client repo
 - Area: ci
 - Scope: template-candidate
