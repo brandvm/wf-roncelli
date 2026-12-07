@@ -22,7 +22,9 @@ listed.
   area. Read the file for the area you are about to work in.
 - [reference/](reference/README.md) keeps Webflow's default stylesheet,
   what every property a class leaves unset falls back to, and the
-  defaults that most often cause trouble.
+  defaults that most often cause trouble. It also points to Chrome's
+  Modern Web Guidance, the recommended outside reference for the repo's
+  JS and CSS and for performance and accessibility checks.
 - The prototype comes first, always: it is built from the Figma file,
   page by page, and the client approves it before anything is built in Webflow.
   The steps are below (The prototype, from Figma); the
@@ -34,9 +36,9 @@ listed.
   steps, lessons), the session wrap-up and how to contribute back.
 - [starter-site.md](starter-site.md) describes the starter Webflow site a
   project duplicates, with the base system already in it.
-- The `webflow-style-guide` skill makes the style guide page, the first
-  page of the prototype and of the Webflow build, in the one layout every
-  site uses.
+- The `webflow-style-guide` skill makes the style guide, the first pages
+  of the prototype and of the Webflow build (seven pages under `/design/`,
+  one sidebar), in the one layout every site uses.
 - [media.md](media.md) is the media page: where a site's videos are
   uploaded so Webflow converts and hosts them, built before the first page
   that plays one.
@@ -110,8 +112,9 @@ The shared rules are in [rules.md](rules.md). The build adds:
 Every site starts from a Figma file. The prototype is built from it, page
 by page, and approved before anything is built in Webflow.
 
-`pnpm new-project` sets up the workspace with an empty `prototype/` (a
-copy of [prototype-starter/](../webflow-prototype/prototype-starter/README.md)).
+`pnpm new-project` puts an empty `prototype/` in the repo (a copy of
+[prototype-starter/](../webflow-prototype/prototype-starter/README.md)),
+committed with everything else.
 List the frames, agree the pages, their order and addresses with the
 person, then build one page at a time. When the Figma file changes later,
 update only the pages whose frames changed, change only what changed in
@@ -173,7 +176,7 @@ It starts once the **Prototype** stage is done. Structure and names follow
 4. CMS collections;
 5. the repo port (modules and repo CSS from the prototype) and the
    loader, so staging runs the real code → **Foundation done**;
-6. the style guide page, the first page built
+6. the style guide's pages, the first pages built
    (`webflow-style-guide` skill) → **Style guide base done**;
 7. the media page, when any page plays a video
    ([media.md](media.md)) → **Media done**;
@@ -283,8 +286,8 @@ pnpm wf:domain                                                   # liveUrl: cert
 ```
 
 Two more read the prototype's files, with no browser and no Webflow
-(`--root <dir>`, else `prototypeDir` in the config, default
-`../prototype`):
+(`--root <dir>`, else `prototypeDir` in the config, else `prototype/` in
+the repo, then `../prototype` for older workspaces):
 
 ```bash
 pnpm wf:preflight [/path…] [--strict]   # markup the importer or publisher will change: FIX now, or PLAN the step

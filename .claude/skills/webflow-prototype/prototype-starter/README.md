@@ -39,7 +39,7 @@ error instead of a silent move to the next one. Change both together.
 | --- | --- |
 | `index.html`, `<page>/index.html` | Pages at their Webflow URLs, one per picked Figma page; add each to `pages` in `vite.config.js` |
 | `images/` | Images exported from the Figma file: photos as WebP, icons as SVG |
-| `design/style-guide/index.html` | The style guide page, **generated** by `pnpm style-guide` in the fixed layout of the `webflow-style-guide` skill: a sidebar of sections, each a list of rows |
+| `design/<page>/index.html` | The design system's pages (`/design/overview`, `/design/foundations` …), **generated** by `pnpm style-guide` in the fixed layout of the `webflow-style-guide` skill: one sidebar of pages and their sections, each section a list of rows. `/design/style-guide` forwards to `/design/overview` |
 | `design/style-guide/items/*.html` | Specimens written by hand (buttons, form parts): one header comment per item. Components and page sections come from `<!-- sg:start … -->` blocks in the pages themselves |
 | `src/css/style-guide.css` | **Generated** with the page: the skill's Sg layout classes plus one combo per colour, radius and spacing variable |
 | `scripts/skill.mjs` | Runs a script from one of the template's skills (the style guide generator and check live in the skill, so `pnpm update-skills` updates them) |
@@ -66,11 +66,12 @@ pnpm check:snapshot      # the snapshot is consistent: every alias and binding r
 pnpm check:drift         # the snapshot matches what staging publishes (variables, classes, values)
 pnpm css:published [url] # no connector: CSS + snapshot from the CSS the site publishes (below)
 pnpm screens [/path]     # screenshots at the check widths; overflow and errors from 2560 to 360
+pnpm ratios [/path]      # pinned (sticky, screen-tall) stages fit at 14 screen shapes, not just widths
 pnpm check:states [/path] # keyboard focus visible, no ring on mouse click, buttons have :active
 pnpm measure:type        # the style guide's type as rendered at 1440 and 390: size, line height, tracking, weight
 pnpm fig <file.fig>      # read a saved Figma file when there is no connector (skill › figma.md)
 pnpm classes             # new-classes*.css → CLASSES.md
-pnpm style-guide         # snapshot + CSS → design/style-guide/index.html
+pnpm style-guide         # snapshot + CSS → design/<page>/index.html
 pnpm check:style-guide   # every class is applied, and the layout is the fixed one
 pnpm check               # tsc
 pnpm build               # sanity check
@@ -91,6 +92,16 @@ each link and button (no focus ring on a mouse click), and holds each
 button down (an `:active` rule on it or inside it, or a visible change).
 It finds controls itself, so it needs no list of selectors; the style
 guide's specimens are checked too (it lifts their `inert`).
+
+`pnpm ratios` is for pages with pinned or full-screen sections. `screens`
+checks widths at one height, so a pinned stage that only breaks on a short
+laptop, an ultrawide screen or a rotated phone passes it. `ratios` loads
+each page at 14 screen shapes (1440×700, 986×520, 2560×1080, 844×390 and
+others), scrolls every pinned stage (a sticky element one screen tall)
+into place and reports content that spills past the bottom of the screen,
+and any sideways scroll. Content in a box that clips it, hidden or
+`aria-hidden="true"` elements, and anything inside `[data-ratio-exempt]`
+(media cut by the fold on purpose) don't count.
 
 ## Component and CMS markers
 

@@ -7,7 +7,8 @@
 // config. Staging by default; --live checks `liveUrl`, the custom domain.
 // Reported per page (exit 1 on any):
 //   - a page that doesn't answer 200;
-//   - no <title>, meta description, og:title, og:description or og:image,
+//   - no <title> in <head> (an inline SVG's <title> doesn't count), meta
+//     description, og:title, og:description or og:image,
 //     or not exactly one <h1> (indexable pages only);
 //   - with --live, a noindex page listed in sitemap.xml (noted on staging);
 //   - a JSON-LD block that doesn't parse, has no @context or an item with

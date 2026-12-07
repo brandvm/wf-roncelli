@@ -329,6 +329,40 @@ has been set on it), then bind through the MCP:
   They only mark the tree for tools, change nothing visible, and are not
   made in Webflow (the component and its props are).
 
+### Built for the client's team
+
+The client should be able to change content and make a new page without
+the agency. Ideas below come from the Lumos and Mast frameworks and from
+Webflow's own component features (2026); neither framework is installed.
+
+- **Page slot.** Sections sit in the page wrapper's slot, so a person with
+  the Marketer role can add, move and remove them. That role can only
+  change structure inside a page slot, and a Content editor can't make
+  pages: give one client person the Marketer role.
+- **Page templates.** One per page type, so a new page starts correct.
+- **Open or closed, on purpose.** A section whose content varies takes a
+  slot (open); one that must always look the same takes props only
+  (closed). Say which in the component's description.
+- **Slot limits and defaults.** Limit each slot to the components that work
+  in it, and give it default content, so it is never empty.
+- **Hide building blocks** from Marketers: parts that only make sense
+  inside another component.
+- **Theme is a variant** with Inherit, Light and Dark. One choice recolours
+  the section, buttons and icons included.
+- **Heading level and heading size are separate props,** so a look can
+  change without breaking the outline.
+- **Image is a component** with fixed ratios and an alt text prop.
+- **Grouped props with plain labels** (Content, Media, Buttons, Layout).
+  No free-text class or style props; the icon name is the one exception.
+- **Text can grow.** Every layout wraps. Test with twice the text, with no
+  image, and with each optional part hidden.
+- **Native first:** Webflow's own modal and popover before a script.
+- **The test:** build a new page from components only, with no new class
+  and no styling. Then write it up as a one-page client guide.
+- **Not copied:** Lumos's global CSS embed, its trim utilities and its
+  data-trigger / data-state CSS; Mast's code component on every page and
+  its icon stylesheet from another server.
+
 ## 11. CMS
 
 - **Alt text lives on the image field**, never in a separate alt field.
@@ -353,22 +387,24 @@ has been set on it), then bind through the MCP:
   Like the component markers they change nothing visible and are not made
   in Webflow, where the list and its bindings are.
 
-## 12. Style guide page
+## 12. Style guide
 
 The `webflow-style-guide` skill has the layout, the generator, the check and
 the procedure. In short:
 
-- **First page built,** in the prototype and then in Webflow, before any
-  other page; every later class or component adds its row in the same piece
-  of work.
-- **One layout on every site:** a sidebar of sections, each section a list
-  of rows (name, class and note on the left; the live specimen on the
-  right). The sections, their order and the row are fixed in the skill; a
-  project supplies content only.
-- A page in a `design` folder (`/design/style-guide`), excluded from search
-  and the sitemap, `noindex` in its head code, links with
-  `data-barba-prevent`.
-- **Every class in the project is applied to at least one element on it**, so
+- **Built first,** in the prototype and then in Webflow, before any other
+  page; every later class or component adds its row in the same piece of
+  work.
+- **One layout on every site:** seven pages (Overview, Foundations,
+  Typography, Components, Page sections, How to edit, Other classes), one
+  sidebar of pages and sections, each section a list of rows (name, class
+  and note on the left; the live specimen on the right). The pages, their
+  sections, their order and the row are fixed in the skill; a project
+  supplies content only.
+- Pages in a `design` folder (`/design/overview`, `/design/foundations`
+  …), excluded from search and the sitemap, `noindex` in their head code,
+  links with `data-barba-prevent`.
+- **Every class in the project is applied to at least one element on them**, so
   "Clean up unused styles" can never delete a class used only by the CMS, a
   script or a page not built yet. `pnpm check:style-guide` checks this and
   the layout.
@@ -390,7 +426,7 @@ the folder a project starts from). In short:
 - **It reads the site's variables** from a snapshot of Webflow, and variable
   changes are proposed as old → new in one file, grouped and lettered for
   approval.
-- **It produces the build inputs:** the class list, the style-guide page
+- **It produces the build inputs:** the class list, the style guide's
   markup, the modules with their `data-*` hooks, and a `HANDOFF.md`.
 - **The designer approves the prototype** before any MCP write, and gives the
   go-ahead for each batch.
